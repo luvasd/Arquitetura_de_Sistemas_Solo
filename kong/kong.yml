@@ -1,0 +1,43 @@
+_format_version: "2.1"
+
+services:
+  - name: api-produtos
+    url: http://api-produtos:3001
+    routes:
+      - name: produtos-route
+        paths:
+          - /products
+        strip_path: false
+
+  - name: api-usuarios
+    url: http://api-usuarios:3002
+    routes:
+      - name: usuarios-route
+        paths:
+          - /users
+        strip_path: false
+
+  - name: api-pedidos
+    url: http://api-pedidos:3004
+    routes:
+      - name: pedidos-route
+        paths:
+          - /orders
+        strip_path: false
+
+  - name: api-pagamentos
+    url: http://api-pagamentos:3003
+    routes:
+      - name: pagamentos-route
+        paths:
+          - /payments
+        strip_path: false
+
+plugins:
+  - name: rate-limiting
+    config:
+      minute: 10
+      policy: local
+  - name: request-size-limiting
+    config:
+      allowed_payload_size: 204800
